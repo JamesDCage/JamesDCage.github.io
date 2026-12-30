@@ -1,56 +1,4 @@
 [
-    {
-    "date": "2008-04-29",
-    "image_type": "hero",
-    "image_url": "/posts/images/2008-04-29-greenville-night.jpg",
-    "originally": "Originally published on desktopmovies.blogspot.com, April 2008",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "cdb4e58a-70b5-49d8-8ab8-a385b3367f5a",
-    "slug": "2008-04-29-greenville",
-    "summary": "18 years ago, I found a city that opened my eyes to good urban design and planning.",
-    "tags": [
-      "Life"
-    ],
-    "title": "Greenville",
-    "type": "article",
-    "width": "1",
-    "url": "/posts/2008-04-29-greenville.html",
-    "source_hash": "ea26facb101af30789d01b69accdf15ae59804215bb35a2bb1dcf86215d24f5d"
-  },
-  {
-    "date": "2010-11-21",
-    "image_type": "hero",
-    "image_url": "/posts/images/2010-11-21-cd-collection.jpg",
-    "originally": "Originally published on desktopmovies.blogspot.com, November 2010",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "b33f0346-97ab-4989-a6ad-2cc13fc8d748",
-    "slug": "2010-11-21-17-music-collection",
-    "summary": "I built my love of music on piles and piles of used CDs. This was a great haul.",
-    "tags": [
-      "Music"
-    ],
-    "title": "$17 Music Collection",
-    "type": "article",
-    "width": "2",
-    "url": "/posts/2010-11-21-17-music-collection.html",
-    "source_hash": "75575f12cbda0862dc47b3a31e182d55f582f30914c4e17fd4c7858a958c9d84"
-  },
-  {
-    "date": "2026-05-12",
-    "image_url": "/posts/images/i-am-not-a-robot-2026-05-12.png",
-    "post_id": "5c5adae7-d420-4578-b6c6-371037698368",
-    "slug": "2026-05-12-new-post",
-    "tags": [
-      "Review",
-      "Books",
-      "Cards"
-    ],
-    "type": "video",
-    "video_caption": "I am looking forward to this book!",
-    "video_url": "https://www.youtube.com/embed/e8IPrAKtDe0?si=UlzZjZsw4-kvxVrd",
-    "width": "X",
-    "source_hash": "181e7dd2ad205ff036f67449a6cf2071d02dca3c4fe5dfdf8730a525c171c17f"
-  },
   {
     "column_span": 1,
     "date": "2026-05-11",
@@ -72,75 +20,6 @@
     "source_hash": "59fdceade21cdb6a201f2ca575d4f944002738e383fc361469a8fceba7e0a8f3"
   },
   {
-    "date": "2010-11-21",
-     "image_type": "hero",
-    "image_url": "/posts/images/2010-11-21-cd-collection.jpg",
-    "originally": "Originally published on desktopmovies.blogspot.com, November 2010",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "b33f0346-97ab-4989-a6ad-2cc13fc8d748",
-    "slug": "2010-11-21-17-music-collection",
-    "summary": "I built my love of music on piles and piles of used CDs. This was a great haul.",
-    "tags": [
-      "Music"
-    ],
-    "title": "$17 Music Collection",
-    "type": "article",
-    "width": "2",
-    "url": "/posts/2010-11-21-17-music-collection.html",
-    "source_hash": "75575f12cbda0862dc47b3a31e182d55f582f30914c4e17fd4c7858a958c9d84"
-  },
-  {
-    "date": "2025-04-13",
-    "image_url": "/posts/images/2025-04-13-at-the-quarry.jpg",
-    "post_id": "81037e64-fed8-4e1f-9c03-d7817f7383ca",
-    "slug": "2025-04-13-at-the-quarry",
-    "tags": [
-      "Videos",
-      "Greg"
-    ],
-    "type": "video",
-    "video_caption": "One golden day last summer, a buddy and I flew an FPV drone over a gigantic quarry.",
-    "video_url": "https://www.youtube.com/embed/AlmsB8fdXVk",
-    "width": "X",
-    "source_hash": "b637b9c150038223f48b0e97f623e9dfa263bef0933ee054df528ffb571dc204"
-  },
-  {
-    "date": "2008-04-29",
-    "image_type": "hero",
-    "image_url": "/posts/images/2008-04-29-greenville-night.jpg",
-    "originally": "Originally published on desktopmovies.blogspot.com, April 2008",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "cdb4e58a-70b5-49d8-8ab8-a385b3367f5a",
-    "slug": "2008-04-29-greenville",
-    "summary": "18 years ago, I found a city that opened my eyes to good urban design and planning.",
-    "tags": [
-      "Life"
-    ],
-    "title": "Greenville",
-    "type": "article",
-    "width": "1",
-    "url": "/posts/2008-04-29-greenville.html",
-    "source_hash": "ea26facb101af30789d01b69accdf15ae59804215bb35a2bb1dcf86215d24f5d"
-  },
-  {
-    "date": "2011-07-30",
-     "image_type": "hero",
-    "image_url": "/posts/images/tax-the-rich.webp",
-    "originally": "Originally published on desktopmovies.blogspot.com, July 2011",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "0c2b90af-bc58-405b-93b4-eb434feb2430",
-    "slug": "2011-07-30-are-you-angry-and-afraid",
-    "summary": "Anyone who tells you the solution is simple is probably simple, too.",
-    "tags": [
-      "Politics"
-    ],
-    "title": "Are You Angry And Afraid?",
-    "type": "article",
-    "width": "1",
-    "url": "/posts/2011-07-30-are-you-angry-and-afraid.html",
-    "source_hash": "315cb4d1d532b334677d12c3fd0deffab3cf291c20ebd41fed7f8c4d7787c9b4"
-  },
-  {
     "date": "2026-03-28",
     "image_url": "/posts/images/2026-03-28-shinyribs.jpg",
     "post_id": "4baa94bf-fb2c-4c1c-a128-b6f14426cff4",
@@ -157,22 +36,19 @@
     "source_hash": "7221daadf4a2ddd2049eef83a500a8670b9466181c2e286e0138031afd320b6d"
   },
   {
-    "date": "2010-11-21",
-     "image_type": "hero",
-    "image_url": "/posts/images/2010-11-21-cd-collection.jpg",
-    "originally": "Originally published on desktopmovies.blogspot.com, November 2010",
-    "overline": "FROM THE ARCHIVE",
-    "post_id": "b33f0346-97ab-4989-a6ad-2cc13fc8d748",
-    "slug": "2010-11-21-17-music-collection",
-    "summary": "I built my love of music on piles and piles of used CDs. This was a great haul.",
+    "date": "2025-04-13",
+    "image_url": "/posts/images/2025-04-13-at-the-quarry.jpg",
+    "post_id": "81037e64-fed8-4e1f-9c03-d7817f7383ca",
+    "slug": "2025-04-13-at-the-quarry",
     "tags": [
-      "Music"
+      "Videos",
+      "Greg"
     ],
-    "title": "$17 Music Collection",
-    "type": "article",
-    "width": "2",
-    "url": "/posts/2010-11-21-17-music-collection.html",
-    "source_hash": "75575f12cbda0862dc47b3a31e182d55f582f30914c4e17fd4c7858a958c9d84"
+    "type": "video",
+    "video_caption": "One golden day last summer, a buddy and I flew an FPV drone over a gigantic quarry.",
+    "video_url": "https://www.youtube.com/embed/AlmsB8fdXVk",
+    "width": "X",
+    "source_hash": "b637b9c150038223f48b0e97f623e9dfa263bef0933ee054df528ffb571dc204"
   },
   {
     "date": "2010-11-21",

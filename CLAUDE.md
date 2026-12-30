@@ -8,8 +8,8 @@ Developer guide for LLM and human contributors. Read this before touching any fi
 
 A personal blog (JamesDCage.github.io) hosted on GitHub Pages. Static HTML/CSS/JS only — no build step, no server-side code, no frameworks. About 20 readers. The reference design is GatesNotes.
 
-Full specification: `docs/SPECIFICATION_V_0_9.md`  
-Open bugs: `docs/BUGS_V0_3.md`  
+Full specification: `docs/SPECIFICATION_V_0_11.md`  
+Open bugs: `docs/BUGS_V0_4.md`  
 Spec images (part of the spec, not decoration): `docs/images/`
 
 ---
@@ -39,8 +39,8 @@ JamesDCage.github.io/
 │   ├── images/          # Post images: /posts/images/<slug>-<name>.ext
 │   └── <slug>.html      # One complete HTML file per blog post
 └── docs/
-    ├── SPECIFICATION_V_0_9.md
-    ├── BUGS_V0_2.md
+    ├── SPECIFICATION_V_0_11.md
+    ├── BUGS_V0_4.md
     └── images/          # Spec reference images (read before implementing)
 ```
 
@@ -198,9 +198,9 @@ Tile height (`--tile-height: 420px`) is **fixed across all breakpoints**.
 
 ## Working with Bugs and Spec
 
-- Bug tracker: `docs/BUGS_V0_3.md` — follow the instructions at the top of that file
+- Bug tracker: `docs/BUGS_V0_4.md` — follow the instructions at the top of that file
 - When you fix a bug: check the box, add a note to "Recently Completed"
-- When you change implementation details: update `docs/SPECIFICATION_V_0_9.md` sections 3.1–3.4
+- When you change implementation details: update `docs/SPECIFICATION_V_0_11.md` sections 3.1–3.4
 
 ---
 

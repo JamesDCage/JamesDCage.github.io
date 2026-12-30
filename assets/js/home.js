@@ -15,7 +15,7 @@
   const LAYOUT_PATTERN = [3, 2, 1, 1, 2, 1, 1, 1];
 
   // ─── State ────────────────────────────────────────────────────────────────
-  let allPosts   = [];   // all manifest entries, in manifest.json order
+  let allPosts   = [];   // all manifest entries, newest first
   let filtered   = [];   // posts after applying the active filter
   let loadedCount = 0;   // how many tiles are currently rendered
   let observer   = null; // IntersectionObserver for infinite scroll
@@ -281,14 +281,7 @@
 
   /** Applies the current URL filter and re-renders the grid. */
   function applyCurrentFilter() {
-    var tag = activeFilter();
-    if (tag) {
-      // Filtered views show in reverse chronological order (spec §1.8)
-      filtered = sortByDate(applyFilter(allPosts, tag));
-    } else {
-      // Unfiltered home page uses manifest.json order (spec §1.3)
-      filtered = allPosts.slice();
-    }
+    filtered = applyFilter(allPosts, activeFilter());
     renderGrid();
   }
 
@@ -303,7 +296,7 @@
         return res.json();
       })
       .then(function (data) {
-        allPosts = data;
+        allPosts = sortByDate(data);
         applyCurrentFilter();
       })
       .catch(function (err) {
