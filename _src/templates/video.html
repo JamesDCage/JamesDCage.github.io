@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  {{ marker }}
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video — {{ site.name }}</title>
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body class="video-page">
+  <button class="video-close" id="video-close" aria-label="Close video and return to previous page">&#x2715;</button>
+  <main class="video-main">
+    <iframe
+      id="video-frame"
+      class="video-frame"
+      title="Video player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen
+    ></iframe>
+    <p class="video-caption" id="video-caption"></p>
+  </main>
+  <script>
+    (function () {
+      var captions = {{ captions | tojson }};
+      var id = new URLSearchParams(window.location.search).get('v') || '';
+      if (!/^[\w-]{11}$/.test(id)) {
+        window.location.replace('/');
+        return;
+      }
+      var caption = Object.hasOwn(captions, id) ? captions[id] : '';
+      if (caption) {
+        document.getElementById('video-caption').textContent = caption;
+        document.getElementById('video-frame').title = caption;
+        document.title = caption + ' — ' + {{ site.name | tojson }};
+      }
+      document.getElementById('video-frame').src =
+        'https://www.youtube.com/embed/' + id + '?rel=0&autoplay=1';
+
+      document.getElementById('video-close').addEventListener('click', function () {
+        if (window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.href = '/';
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
