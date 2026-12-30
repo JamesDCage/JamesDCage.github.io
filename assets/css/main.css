@@ -243,51 +243,42 @@ a:hover { color: var(--accent-dark); }
   .story__image img { transition: none; }
 }
 
-/* ── Full-screen video page (video.html) ──────────────────────────────── */
-body.video-page {
-  background: #000000;
-  margin: 0;
-  overflow: hidden;
+/* ── Video page (video.html) ──────────────────────────────────────────── */
+/* YouTube shades the video while the mouse is over it, so on larger screens
+   the player leaves a margin where the mouse can rest. */
+.video-page { background: #000000; }
+.video-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
-
+.video-frame { width: min(100vw, (100dvh - 9rem) * 16 / 9); aspect-ratio: 16 / 9; border: 0; }
+.video-caption { max-width: var(--column); padding: 0 var(--gutter); font: 1rem/1.5 var(--sans); color: #CCCCCC; text-align: center; }
 .video-close {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 200;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 1;
   width: 44px;
   height: 44px;
-  background: rgba(255, 255, 255, 0.15);
-  border: none;
+  border: 0;
   border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
   color: #FFFFFF;
   font-size: 1.25rem;
   line-height: 1;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s;
 }
-
 .video-close:hover { background: rgba(255, 255, 255, 0.3); }
-
-.video-close:focus-visible {
-  outline: 2px solid #FFFFFF;
-  outline-offset: 2px;
+.video-close:focus-visible { outline-color: #FFFFFF; }
+@media (min-width: 768px) {
+  .video-frame { width: min(84vw, (100dvh - 11rem) * 16 / 9); }
 }
-
-.video-wrapper {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Phones held sideways: use the full height */
+@media (max-height: 500px) {
+  .video-frame { width: min(100vw, 100dvh * 16 / 9); }
 }
-
-.video-wrapper iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-

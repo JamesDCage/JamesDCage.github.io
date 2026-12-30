@@ -204,6 +204,8 @@ class Builder:
                           newer=posts[i - 1] if i else None,
                           older=posts[i + 1] if i + 1 < len(posts) else None)
         self.page("404.html", "404.html", path="/404.html")
+        self.page("video.html", "video.html",
+                  captions={p["video"]: p["title"] for p in posts if p["type"] == "video"})
         self.page("feed.xml", "feed.xml", posts=posts)
 
     def stale(self) -> list[Path]:
