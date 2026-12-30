@@ -1,0 +1,13 @@
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="/" class="site-logo">{{ site.name }}</a>
+      <nav aria-label="Site">
+        <ul class="site-nav">
+          <li class="site-nav__home"><a href="/"{% if path == "/" %} aria-current="page"{% endif %}>Home</a></li>
+          {% for n in nav %}
+          <li><a href="{{ n.url }}"{% if path == n.url %} aria-current="page"{% endif %}>{{ n.label }}</a></li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>

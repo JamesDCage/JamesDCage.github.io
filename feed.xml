@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>James Cage</title>
+  <subtitle>Personal blog by James Cage — reviews, essays, and things worth sharing.</subtitle>
+  <link href="https://jamesdcage.github.io/"/>
+  <link rel="self" href="https://jamesdcage.github.io/feed.xml"/>
+  <id>https://jamesdcage.github.io/</id>
+  <updated>2026-05-11T12:00:00Z</updated>
+  <author><name>James Cage</name></author>
+  <entry>
+    <title>Batman and Superman</title>
+    <link href="https://jamesdcage.github.io/posts/2026-04-13-batman-and-superman.html"/>
+    <id>https://jamesdcage.github.io/posts/2026-04-13-batman-and-superman</id>
+    <updated>2026-05-11T12:00:00Z</updated>
+    <summary>From my Idea Catcher in 2013. I&#39;m happy to say that the 2025 Superman movie gets it.</summary>
+  </entry>
+  <entry>
+    <title>The best show I saw in 2025 was a wild band from Austin, Texas -- Shinyribs!</title>
+    <link href="https://jamesdcage.github.io/video.html?v=dQw4w9WgXcQ"/>
+    <id>https://jamesdcage.github.io/posts/2026-03-28-shinyribs-live</id>
+    <updated>2026-03-28T12:00:00Z</updated>
+    <summary>The best show I saw in 2025 was a wild band from Austin, Texas -- Shinyribs!</summary>
+  </entry>
+  <entry>
+    <title>One golden day last summer, a buddy and I flew an FPV drone over a gigantic quarry.</title>
+    <link href="https://jamesdcage.github.io/video.html?v=AlmsB8fdXVk"/>
+    <id>https://jamesdcage.github.io/posts/2025-04-13-at-the-quarry</id>
+    <updated>2025-04-13T12:00:00Z</updated>
+    <summary>One golden day last summer, a buddy and I flew an FPV drone over a gigantic quarry.</summary>
+  </entry>
+  <entry>
+    <title>$17 Music Collection</title>
+    <link href="https://jamesdcage.github.io/posts/2010-11-21-17-music-collection.html"/>
+    <id>https://jamesdcage.github.io/posts/2010-11-21-17-music-collection</id>
+    <updated>2010-11-21T12:00:00Z</updated>
+    <summary>I built my love of music on piles and piles of used CDs. This was a great haul.</summary>
+  </entry>
+</feed>

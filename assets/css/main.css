@@ -1,850 +1,249 @@
-/* =============================================================================
-   main.css — James Cage Blog
-   Single stylesheet for all pages. Mobile-first.
-   ============================================================================= */
+/* James Cage blog: one stylesheet for every page. Mobile first. */
 
-/* -----------------------------------------------------------------------------
-   1. CSS Custom Properties
-   ----------------------------------------------------------------------------- */
+/* ── Settings ─────────────────────────────────────────────────────────── */
 :root {
-  --font-serif:  "Lora", Georgia, serif;
-  --font-sans:   "Inter", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Lora", Georgia, serif;
+  --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
 
-  --color-page-bg:      #FAFAFA;
-  --color-tile-bg:      #FFFFFF;
-  --color-body-text:    #333333;
-  --color-headline:     #222222;
-  --color-muted:        #888888;
-  --color-overline:     #555555;
-  --color-link:         #1A73E8;
-  --color-link-hover:   #0D47A1;
-  --color-tile-shadow:  rgba(0, 0, 0, 0.08);
-  --color-tile-hover:   rgba(0, 0, 0, 0.15);
-  --color-header-bg:    #FFFFFF;
-  --color-header-border:#E0E0E0;
-  --color-footer-text:  #999999;
+  --bg: #FFFFFF;
+  --text: #333333;
+  --headline: #222222;
+  --muted: #666666;
+  --line: #E0E0E0;
+  --accent: #1A66C9;
+  --accent-dark: #0D47A1;
 
-  --max-content:          1800px;  /* white content area */
-  --max-tile-grid:        1500px;  /* home page tile grid */
-  --max-article:          700px;   /* article text column */
-  --header-height:        60px;
-  --header-offset:        96px;    /* 18px top gap + 60px height + 18px bottom gap */
-  --tile-height:          420px;   /* standard tile height for 1-col and 2-col rows */
-  --featured-tile-height: calc(var(--max-content) * 9 / 16);   /* 16:9 of 1800px ≈ 1012px */
-  --tile-height-3col:     calc(var(--max-tile-grid) * 9 / 16); /* 16:9 of 1500px ≈ 844px */
+  --page: 1200px;    /* header, home page */
+  --wide: 1100px;    /* wide photos in posts */
+  --column: 700px;   /* text */
+  --gutter: 1.25rem;
 }
 
-/* -----------------------------------------------------------------------------
-   2. Base Reset
-   ----------------------------------------------------------------------------- */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  font-size: 100%; /* respects browser default (~16px); never override with px */
-  scroll-behavior: smooth;
-}
+/* ── Base ─────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  background: var(--color-page-bg); /* #FAFAFA — visible at edges on wide screens */
-  color: var(--color-body-text);
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  /* Offset content below the fixed floating header (18px gap + 60px height + 18px gap) */
-  padding-top: var(--header-offset);
-}
-
-/* Home and article pages: first element (featured tile / hero image) extends
-   behind the floating header, so no body-level top padding on desktop. */
-@media (min-width: 1024px) {
-  body[data-page="home"],
-  body[data-page="article"] {
-    padding-top: 0;
-  }
-}
-
-/* White content area — the centered "page" on the gray desk */
-.content-area {
-  background: var(--color-tile-bg); /* #FFFFFF */
-  max-width: var(--max-content);
-  width: 100%;
-  margin: 0 auto;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden; /* clips hero image breakout; prevents horizontal scrollbar */
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  line-height: 1.65;
+  overflow-wrap: break-word;
 }
+main { flex: 1; width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { color: var(--headline); line-height: 1.2; text-wrap: balance; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-dark); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-img {
-  max-width: 100%;
-  display: block;
+.overline {
+  font: 600 0.8125rem/1.3 var(--sans);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-
-a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-a:hover {
-  color: var(--color-link-hover);
-}
-
-/* -----------------------------------------------------------------------------
-   3. Typography
-   ----------------------------------------------------------------------------- */
-h1, h2, h3 {
-  font-family: var(--font-serif);
-  color: var(--color-headline);
-  font-weight: 700;
-  line-height: 1.15;
-}
-
-h2 { font-size: 1.625rem;  line-height: 1.25; } /* 26px */
-h3 { font-size: 1.3125rem; line-height: 1.3; font-weight: 600; } /* 21px */
-
-p { margin-bottom: 1.3em; }
-p:last-child { margin-bottom: 0; }
-
-/* -----------------------------------------------------------------------------
-   4. Utility
-   ----------------------------------------------------------------------------- */
-.visually-hidden {
+.visually-hidden, .skip-link:not(:focus) {
   position: absolute;
   width: 1px; height: 1px;
-  padding: 0; margin: -1px;
   overflow: hidden;
-  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
 }
+.skip-link { padding: 0.5rem 1rem; font-family: var(--sans); }
 
-/* -----------------------------------------------------------------------------
-   5. Header
-   ----------------------------------------------------------------------------- */
+/* ── Header and footer ────────────────────────────────────────────────── */
 .site-header {
-  /* Floating header: fixed position, 18px from top, centered at content width */
-  position: fixed;
-  top: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: calc(100% - 2rem); /* small side margins on all viewports */
-  max-width: var(--max-tile-grid);
-  z-index: 100;
-  background: var(--color-header-bg);
-  border-bottom: 1px solid var(--color-header-border);
-  border-radius: 8px;
-  height: var(--header-height);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
-
 .site-header__inner {
-  max-width: var(--max-content);
+  max-width: calc(var(--page) + 2 * var(--gutter));
+  min-height: 60px;
   margin: 0 auto;
-  padding: 0 1rem;
-  height: 100%;
+  padding: 0 var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
-
 .site-logo {
-  font-family: var(--font-serif);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--color-headline);
+  color: var(--headline);
   text-decoration: none;
-  flex-shrink: 0;
+  white-space: nowrap;
 }
-
-.site-logo:hover { color: var(--color-link); }
-
-/* -----------------------------------------------------------------------------
-   6. Navigation
-   ----------------------------------------------------------------------------- */
-.site-nav {
-  display: flex;
-  align-items: center;
-}
-
-/* Desktop: nav links visible */
-.site-nav__list {
-  display: none; /* hidden on mobile; shown at tablet+ */
-  list-style: none;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-.site-nav__link {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem; /* 15px */
-  font-weight: 400;
-  color: var(--color-body-text);
+.site-nav { display: flex; gap: 1.25rem; list-style: none; }
+.site-nav a {
+  display: block;
+  padding: 0.6rem 0;
+  font: 0.9375rem/1.5 var(--sans);
+  color: var(--text);
   text-decoration: none;
-  padding: 0.25rem 0;
-  border-bottom: 2px solid transparent;
-  transition: color 0.15s, border-color 0.15s;
 }
+.site-nav a:hover { color: var(--accent); }
+.site-nav a[aria-current] { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px var(--accent); }
+.site-nav__home { display: none; } /* phones: the site name already links home */
 
-.site-nav__link:hover {
-  color: var(--color-link);
-  border-bottom-color: var(--color-link);
-}
-
-.site-nav__link[aria-current="page"] {
-  color: var(--color-link);
-  border-bottom-color: var(--color-link);
-  font-weight: 600;
-}
-
-/* Hamburger button (mobile / tablet) */
-.site-nav__hamburger {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 4px;
-}
-
-.site-nav__hamburger:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 2px;
-}
-
-.site-nav__hamburger span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--color-headline);
-  border-radius: 1px;
-  transition: transform 0.2s, opacity 0.2s;
-}
-
-/* Hamburger → X when open */
-.site-nav__hamburger[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(7px) rotate(45deg);
-}
-.site-nav__hamburger[aria-expanded="true"] span:nth-child(2) {
-  opacity: 0;
-}
-.site-nav__hamburger[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-7px) rotate(-45deg);
-}
-
-/* Mobile nav dropdown */
-.site-nav__mobile-menu {
-  display: none;
-  position: absolute;
-  top: var(--header-height);
-  left: 0;
-  right: 0;
-  background: var(--color-header-bg);
-  border-bottom: 1px solid var(--color-header-border);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-  border-radius: 0 0 8px 8px; /* match rounded bottom corners of floating header */
-  z-index: 99;
-}
-
-.site-nav__mobile-menu.is-open {
-  display: block;
-}
-
-.site-nav__mobile-list {
-  list-style: none;
-  max-width: var(--max-content);
-  margin: 0 auto;
-  padding: 0.5rem 1rem 1rem;
-}
-
-.site-nav__mobile-list li {
-  border-bottom: 1px solid var(--color-header-border);
-}
-
-.site-nav__mobile-list li:last-child { border-bottom: none; }
-
-.site-nav__mobile-link {
-  display: block;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--color-body-text);
-  text-decoration: none;
-  padding: 0.875rem 0;
-  min-height: 44px;
-}
-
-.site-nav__mobile-link:hover,
-.site-nav__mobile-link[aria-current="page"] {
-  color: var(--color-link);
-}
-
-/* -----------------------------------------------------------------------------
-   7. Footer
-   ----------------------------------------------------------------------------- */
 .site-footer {
-  margin-top: auto;
-  padding: 2.5rem 1rem 2rem;
+  margin-top: 4rem;
+  padding: 2rem var(--gutter);
+  border-top: 1px solid var(--line);
   text-align: center;
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--color-footer-text);
-  border-top: 1px solid var(--color-header-border);
+  font: 0.875rem/1.5 var(--sans);
+  color: var(--muted);
 }
+.site-footer a { color: inherit; }
 
-/* -----------------------------------------------------------------------------
-   8. Home Page Layout
-   ----------------------------------------------------------------------------- */
-.home-main {
-  flex: 1;
-}
-
-/* Featured tile container — no max-width, fills the full white content area */
-#featured-tile-container {
-  width: 100%;
-}
-
-.tile-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  max-width: var(--max-tile-grid);
+/* ── Home page ────────────────────────────────────────────────────────── */
+.home {
+  max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.5rem var(--gutter) 0;
 }
+.home__heading { margin-bottom: 1.25rem; font-size: 2rem; }
+.stories { display: grid; gap: 2.5rem 2rem; margin-top: 2.5rem; }
 
-/* -----------------------------------------------------------------------------
-   9. Tile Components
-   ----------------------------------------------------------------------------- */
-.tile {
-  background: var(--color-tile-bg);
-  box-shadow: 0 2px 8px var(--color-tile-shadow);
-  border-radius: 3px;
-  overflow: hidden;
-  grid-column: span 1;
-  /* Fixed height — tiles never get shorter as the viewport narrows */
-  height: var(--tile-height);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile { transition: none; }
-}
-
-.tile:hover {
-  box-shadow: 0 6px 20px var(--color-tile-hover);
-  transform: translateY(-3px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile:hover { transform: none; }
-}
-
-.tile-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-  overflow: hidden;
-}
-
-/* Tile typography */
-.tile-overline {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem; /* 13px */
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--color-overline);
-  line-height: 1.3;
-  margin-bottom: 0.5rem;
-}
-
-.tile-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  color: var(--color-headline);
-  line-height: 1.2;
-  margin-bottom: 0.5rem;
-  font-size: 1.25rem;
-}
-
-.tile-summary {
-  font-family: var(--font-sans);
-  font-size: 1rem; /* 16px */
-  font-weight: 400;
-  color: var(--color-body-text);
-  line-height: 1.5;
-  margin-bottom: 0;
-}
-
-/* ---- Main-image tile (text above, image below) ---- */
-.tile--main .tile-text {
-  padding: 1.25rem 1.25rem 1rem;
-  flex: 1;
-}
-
-.tile--main .tile-image {
-  width: 100%;
-  height: 240px;   /* fixed image height — does not change with viewport */
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.tile--main .tile-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ---- Hero-image tile (image fills tile, text overlay) ---- */
-/* Default: 2-column and 3-column hero tiles use the overlay layout */
-.tile--hero .tile-link {
-  position: relative;
-  display: block;
-  height: 100%;
-}
-
-.tile--hero .tile-hero-image {
+.story a { display: block; color: inherit; text-decoration: none; }
+.story__image { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 4px; background: #EEEEEE; }
+.story__image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+.story a:hover img { transform: scale(1.02); }
+.story a:hover h2 { color: var(--accent); }
+.story__play {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tile--hero .tile-hero-overlay {
-  position: absolute;
-  bottom: 1rem;
-  left: 1rem;
-  right: auto;
-  width: 50%;   /* default: 50% (for 2-col tiles) */
-  min-width: 0;
-  background: rgba(245, 245, 245, 0.92);
-  padding: 1rem 1.25rem;
-}
-
-/* ---- Hero at 1-column: text on top, image below (no overlay) ---- */
-/* Applies on desktop for span-1 hero tiles, and on mobile for all hero tiles */
-.tile--hero.span-1 .tile-link {
-  position: static;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.tile--hero.span-1 .tile-hero-image {
-  position: static;
-  width: 100%;
-  height: 240px;
-  flex-shrink: 0;
-  order: 2;
-}
-
-.tile--hero.span-1 .tile-hero-overlay {
-  position: static;
-  width: 100%;
-  background: transparent;
-  padding: 1.25rem 1.25rem 1rem;
-  order: 1;
-  flex: 1;
-  overflow: hidden;
-}
-
-/* ---- Video tile (image top 5/6, caption bottom 1/6) ---- */
-.tile--video .tile-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-.tile--video .tile-video-image-wrap {
-  position: relative;
-  flex: 5;
-  overflow: hidden;
-  min-height: 160px;
-}
-
-.tile--video .tile-video-image-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tile-video-play {
-  position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 44px;
-  height: 44px;
-  background: rgba(255, 255, 255, 0.92);
+  width: 60px; height: 60px;
+  margin: auto;
+  padding: 14px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1rem;
-  color: var(--color-headline);
-  pointer-events: none;
+  background: rgba(0, 0, 0, 0.65);
+}
+.story__play svg { display: block; fill: #FFFFFF; }
+.story__text { padding-top: 0.9rem; }
+.story h2 { margin: 0.35rem 0 0.5rem; font-size: 1.3rem; }
+.story__summary { font: 1rem/1.5 var(--sans); }
+.story__date { margin-top: 0.5rem; font: 0.875rem/1.4 var(--sans); color: var(--muted); }
+.story--lead h2 { font-size: 1.75rem; }
+
+/* ── Posts ────────────────────────────────────────────────────────────── */
+.post { padding: 2rem var(--gutter) 0; }
+.post-header, .post-body { max-width: var(--column); margin-inline: auto; }
+.post-header h1 { margin: 0.4rem 0 0.75rem; font-size: 2rem; }
+.post-summary { margin-bottom: 0.75rem; font: 1.0625rem/1.5 var(--sans); }
+.post-byline { font: 0.875rem/1.5 var(--sans); color: var(--muted); }
+.post-lead img { border-radius: 4px; }
+
+/* lead = "wide": a photo under the title, never taller than most of the screen */
+.post--wide .post-lead { max-width: var(--wide); margin: 1.75rem auto 0; }
+.post--wide .post-lead img { width: 100%; max-height: 65vh; object-fit: cover; }
+
+/* lead = "beside": a modest image next to the title (album covers, book jackets) */
+.post--beside .post-lead { width: 60%; max-width: 280px; margin-top: 1.5rem; }
+
+.post-body { display: flow-root; margin-top: 2rem; font-size: 1.1875rem; }
+.post-body > * + * { margin-top: 1.3em; }
+.post-body h2 { margin-top: 2em; font-size: 1.625rem; }
+.post-body h3 { margin-top: 1.6em; font-size: 1.3125rem; }
+.post-body h2 + *, .post-body h3 + * { margin-top: 0.6em; }
+.post-body ul, .post-body ol { padding-left: 1.5rem; }
+.post-body li + li { margin-top: 0.6em; }
+.post-body blockquote { padding-left: 1.5rem; border-left: 4px solid var(--accent); font-style: italic; }
+.post-body hr { width: 60%; margin-inline: auto; border: 0; border-top: 1px solid var(--line); }
+.post-body pre { padding: 1rem 1.25rem; overflow-x: auto; background: #F3F3F3; border-radius: 4px; }
+.post-body code { font: 0.875em ui-monospace, Menlo, Consolas, monospace; }
+
+/* Drop cap */
+.post-body > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font: 700 3.3em/0.8 var(--sans);
+  color: var(--headline);
 }
 
-.tile--video .tile-video-caption {
-  flex: 1;
-  background: #EEEEEE;
-  color: var(--color-body-text);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  line-height: 1.4;
-  padding: 0.75rem 1rem;
-}
-
-/* Tile hidden state (filter) */
-.tile[hidden] { display: none !important; }
-
-/* ---- Featured tile (very first tile on the home page) ----
-   Full width of the white content area; no border/shadow/radius.
-   On desktop: hero overlay layout, extends upward behind the floating header.
-   On tablet: hero overlay layout, sits below the header (normal padding-top).
-   On mobile: text-on-top/image-below layout. */
-.tile--featured {
-  background: none;
-  box-shadow: none;
-  border-radius: 0;
-  overflow: hidden;
-  width: 100%;
-  /* Mobile: same height as all other 1-col tiles (spec §1.3 small-screen rule) */
-  height: var(--tile-height);
-}
-
-.tile--featured:hover {
-  box-shadow: none;
-  transform: none;
-}
-
-.tile--featured .tile-link {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-}
-
-/* Mobile featured tile: text-on-top, image below (matches other 1-col tiles) */
-.tile--featured .tile-hero-image {
-  position: static;
-  width: 100%;
-  height: 240px;
-  flex-shrink: 0;
-  order: 2;
-  object-fit: cover;
-}
-
-.tile--featured .tile-hero-overlay {
-  position: static;
-  width: 100%;
-  background: transparent;
-  padding: 1.25rem 1.25rem 1rem;
-  order: 1;
-}
-
-.tile--featured .tile-title {
-  font-size: 1.625rem;
-}
-
-/* Tablet: switch to hero overlay layout, 16:9 height maintained */
-@media (min-width: 768px) {
-  .tile--featured {
-    height: var(--featured-tile-height); /* 16:9 of 1800px content area ≈ 1012px */
-    position: relative;
-  }
-
-  .tile--featured .tile-link {
-    display: block;
-    position: relative;
-    height: 100%;
-  }
-
-  .tile--featured .tile-hero-image {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    order: unset;
-    flex-shrink: unset;
-  }
-
-  .tile--featured .tile-hero-overlay {
-    position: absolute;
-    bottom: 1.5rem;
-    left: 1.5rem;
-    width: 50%;
-    min-width: 240px;
-    background: rgba(245, 245, 245, 0.92);
-    padding: 1.25rem 1.5rem;
-    order: unset;
-  }
-
-  .tile--featured .tile-title { font-size: 1.875rem; }
-}
-
-/* Desktop: featured tile height is already set by tablet rule; overlay width narrows to 1/3 */
-@media (min-width: 1024px) {
-  .tile--featured {
-    height: var(--featured-tile-height); /* same as tablet — 16:9 of 1800px ≈ 1012px */
-  }
-
-  .tile--featured .tile-hero-overlay {
-    width: 33.33%;
-  }
-
-  .tile--featured .tile-title { font-size: 2rem; }
-}
-
-/* -----------------------------------------------------------------------------
-   10. Article Page Layout
-   ----------------------------------------------------------------------------- */
-.article-main {
-  flex: 1;
-}
-
-.post-article {
-  max-width: var(--max-article);
-  margin: 0 auto;
-  /* No top padding — hero image sits flush at the top of the content area,
-     passing behind the floating header on desktop. */
-  padding: 0 1rem 4rem;
-}
-
-/* Featured image at top of article.
-   Breaks out of the 700px text column to fill the full white content area
-   (up to 1800px). Uses the standard CSS full-bleed breakout technique:
-   position:relative + left:50% + translateX(-50%) centers the element on
-   the containing block's midpoint, which aligns with the content-area center. */
-.post-featured-image {
-  width: 100vw;
-  max-width: var(--max-content); /* cap at 1800px — stays within white content area */
+/* Figures: see figure() in _src/build.py */
+.post-body figure { margin-block: 2em; }
+.post-body figure img { width: 100%; border-radius: 4px; }
+.post-body figcaption { margin-top: 0.5rem; font: italic 0.875rem/1.4 var(--sans); color: var(--muted); }
+.fig-wide {
+  width: min(var(--wide), 100vw - 2 * var(--gutter));
   position: relative;
   left: 50%;
-  transform: translateX(-50%);
-  margin-bottom: 2rem;
-  margin-top: 0;
+  translate: -50%;
+}
+.fig-small-left, .fig-small-right { max-width: 280px; margin-inline: auto; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+
+.post-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  max-width: calc(var(--column) + 2 * var(--gutter));
+  margin: 3rem auto 0;
+  padding: 0 var(--gutter);
+}
+.post-nav a { flex: 1 1 240px; font-weight: 700; line-height: 1.35; color: var(--headline); text-decoration: none; }
+.post-nav a:hover { color: var(--accent); }
+.post-nav span { display: block; margin-bottom: 0.25rem; font: 0.875rem/1.4 var(--sans); color: var(--muted); }
+
+.not-found { padding: 6rem var(--gutter) 2rem; text-align: center; font-family: var(--sans); }
+.not-found h1 { font-size: 6rem; }
+
+/* ── Larger screens ───────────────────────────────────────────────────── */
+@media (min-width: 600px) {
+  .site-nav { gap: 1.5rem; }
+  .site-nav__home { display: block; }
+
+  .stories { grid-template-columns: repeat(2, 1fr); }
+
+  .post-header h1 { font-size: 2.5rem; }
+  .post--beside .post-header { display: grid; grid-template-columns: 1fr 280px; gap: 2rem; align-items: center; }
+  .post--beside .post-lead { width: auto; margin-top: 0; }
+
+  .fig-small-left, .fig-small-right { width: 280px; }
+  .post-body .fig-small-left { float: left; margin: 0.4em 1.75rem 1em 0; }
+  .post-body .fig-small-right { float: right; margin: 0.4em 0 1em 1.75rem; }
+  .post-nav__older { text-align: right; }
 }
 
-.post-featured-image img {
-  width: 100%;
-  height: auto;
-  display: block;
+/* Two columns: an odd story out goes first, across the full width */
+@media (min-width: 600px) and (max-width: 899px) {
+  .stories > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .stories > :first-child:nth-last-child(odd) .story__image { aspect-ratio: 2 / 1; }
 }
 
-/* Article header block (overline, title, summary, byline) */
-.post-header {
-  margin-bottom: 2rem;
-}
+/* Three columns: leftovers go in the first row, so newer posts are larger and
+   the last row is always full, whatever the number of posts. */
+@media (min-width: 900px) {
+  .stories { grid-template-columns: repeat(6, 1fr); }
+  .stories > * { grid-column: span 2; }
+  .stories > :first-child:nth-last-child(3n + 2),
+  .stories > :first-child:nth-last-child(3n + 2) + * { grid-column: span 3; }
+  .stories > :first-child:nth-last-child(3n + 1) { grid-column: 1 / -1; }
 
-.post-overline {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--color-overline);
-  line-height: 1.3;
-  margin-bottom: 0.5rem;
-}
-
-.post-title {
-  font-family: var(--font-serif);
-  font-size: 2.25rem; /* 36px */
-  font-weight: 700;
-  color: var(--color-headline);
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
-}
-
-.post-summary {
-  font-family: var(--font-sans);
-  font-size: 1rem; /* 16px */
-  font-weight: 400;
-  color: var(--color-body-text);
-  line-height: 1.5;
-  margin-bottom: 0.75rem;
-}
-
-.post-byline {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 400;
-  color: var(--color-muted);
-  line-height: 1.4;
-  margin-bottom: 0.25rem;
-}
-
-.post-originally {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-style: italic;
-  color: var(--color-muted);
-  line-height: 1.4;
-}
-
-/* Divider between header and body */
-.post-divider {
-  border: none;
-  border-top: 1px solid var(--color-header-border);
-  margin: 1.5rem 0 2rem;
-}
-
-/* -----------------------------------------------------------------------------
-   11. Article Body
-   ----------------------------------------------------------------------------- */
-.post-body {
-  font-family: var(--font-serif);
-  font-size: 1.1875rem; /* 19px */
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--color-body-text);
-}
-
-.post-body p { margin-bottom: 1.3em; }
-
-/* Two-line drop cap on first paragraph */
-.post-body > p:first-child::first-letter {
-  font-family: var(--font-sans); /* Inter sans-serif per spec */
-  font-size: 3.5em;              /* spec: ~3.5em */
-  font-weight: 700;
-  color: var(--color-headline);
-  float: left;
-  line-height: 0.82;
-  margin-right: 0.07em;
-  margin-top: 0.06em;
-}
-
-/* Modern browsers: precise 2-line drop cap */
-@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
-  .post-body > p:first-child::first-letter {
-    -webkit-initial-letter: 2;
-    initial-letter: 2;
-    font-size: unset;
-    float: none;
-    line-height: unset;
-    margin-top: 0;
-    margin-right: 0.12em;
+  .story--lead a, .stories > :first-child:nth-last-child(3n + 1) a {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: center;
   }
+  .stories > :first-child:nth-last-child(3n + 1) a { grid-template-columns: 1fr 1fr; }
+  .story--lead .story__image { aspect-ratio: 16 / 9; max-height: 65vh; width: 100%; }
+  .story--lead h2 { font-size: 2.25rem; }
+  .story--lead .story__text { padding-top: 0; }
 }
 
-.post-body h2 {
-  font-size: 1.625rem;
-  font-weight: 700;
-  color: var(--color-headline);
-  line-height: 1.25;
-  margin-top: 2em;
-  margin-bottom: 0.6em;
+@media (prefers-reduced-motion: reduce) {
+  .story__image img { transition: none; }
 }
 
-.post-body h3 {
-  font-size: 1.3125rem;
-  font-weight: 600;
-  color: var(--color-headline);
-  line-height: 1.3;
-  margin-top: 1.6em;
-  margin-bottom: 0.5em;
-}
-
-.post-body ul,
-.post-body ol {
-  margin: 0 0 1.3em 1.5rem;
-}
-
-.post-body li {
-  margin-bottom: 0.5em;
-  line-height: 1.6;
-}
-
-.post-body blockquote {
-  border-left: 4px solid var(--color-link);
-  margin: 1.5em 0;
-  padding: 0.5em 0 0.5em 1.5rem;
-  color: var(--color-overline);
-  font-style: italic;
-}
-
-.post-body blockquote p { margin-bottom: 0; }
-
-.post-body a {
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-.post-body a:hover { color: var(--color-link-hover); }
-
-.post-body figure {
-  margin: 2em 0;
-}
-
-.post-body figure img {
-  width: 100%;
-  height: auto;
-  border-radius: 2px;
-}
-
-.post-body figcaption {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: var(--color-muted);
-  line-height: 1.4;
-  margin-top: 0.5rem;
-  font-style: italic;
-}
-
-.post-body hr {
-  border: none;
-  border-top: 1px solid var(--color-header-border);
-  margin: 2.5em auto;
-  width: 60%;
-}
-
-.post-body code {
-  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
-  font-size: 0.875em;
-  background: #F0F0F0;
-  padding: 0.15em 0.35em;
-  border-radius: 3px;
-}
-
-.post-body pre {
-  background: #F0F0F0;
-  padding: 1rem 1.25rem;
-  border-radius: 4px;
-  overflow-x: auto;
-  margin: 1.5em 0;
-}
-
-.post-body pre code {
-  background: none;
-  padding: 0;
-  font-size: 0.875rem;
-}
-
-/* End-of-article spacing */
-.post-end-rule {
-  border: none;
-  border-top: 1px solid var(--color-header-border);
-  margin: 3rem 0 0;
-}
-
-/* -----------------------------------------------------------------------------
-   12. Video Page
-   ----------------------------------------------------------------------------- */
+/* ── Full-screen video page (video.html) ──────────────────────────────── */
 body.video-page {
   background: #000000;
   margin: 0;
@@ -892,175 +291,3 @@ body.video-page {
   border: none;
 }
 
-.video-loading {
-  color: var(--color-muted);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  text-align: center;
-}
-
-/* -----------------------------------------------------------------------------
-   13. 404 Page
-   ----------------------------------------------------------------------------- */
-.not-found-main {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 4rem 1rem;
-  text-align: center;
-}
-
-.not-found-number {
-  font-family: var(--font-sans);
-  font-size: clamp(5rem, 20vw, 8rem);
-  font-weight: 700;
-  color: var(--color-headline);
-  line-height: 1;
-  letter-spacing: -2px;
-  margin-bottom: 1rem;
-}
-
-.not-found-message {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  color: var(--color-muted);
-  margin-bottom: 2rem;
-}
-
-.not-found-home {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  color: var(--color-link);
-  text-decoration: underline;
-}
-
-.not-found-home:hover { color: var(--color-link-hover); }
-
-/* -----------------------------------------------------------------------------
-   14. Infinite Scroll Sentinel
-   ----------------------------------------------------------------------------- */
-.scroll-sentinel {
-  height: 1px;
-  width: 100%;
-}
-
-.tile-grid-loading {
-  grid-column: 1 / -1;
-  text-align: center;
-  padding: 2rem;
-  font-family: var(--font-sans);
-  font-size: 0.9rem;
-  color: var(--color-muted);
-}
-
-/* Mobile: all hero tiles → text-on-top (same as span-1 rule) */
-@media (max-width: 767px) {
-  .tile--hero .tile-link {
-    position: static;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-  }
-
-  .tile--hero .tile-hero-image {
-    position: static;
-    width: 100%;
-    height: 240px;
-    flex-shrink: 0;
-    order: 2;
-  }
-
-  .tile--hero .tile-hero-overlay {
-    position: static;
-    width: 100%;
-    background: transparent;
-    padding: 1.25rem 1.25rem 1rem;
-    order: 1;
-    flex: 1;
-    overflow: hidden;
-  }
-}
-
-/* -----------------------------------------------------------------------------
-   15. Responsive — Tablet (768px+)
-   ----------------------------------------------------------------------------- */
-@media (min-width: 768px) {
-  .site-header__inner { padding: 0 2rem; }
-
-  /* Show desktop nav, hide hamburger */
-  .site-nav__list { display: flex; }
-  .site-nav__hamburger { display: none; }
-
-  /* Tile grid: 2 columns */
-  .tile-grid {
-    grid-template-columns: repeat(2, 1fr);
-    padding: 2rem;
-    gap: 1.75rem;
-  }
-
-  .tile.span-2 { grid-column: span 2; }
-  .tile.span-3 { grid-column: span 2; } /* capped at 2 on tablet */
-
-  /* Hero overlay: 2-column tiles get a 1/2-width box */
-  .tile.span-2.tile--hero .tile-hero-overlay,
-  .tile.span-3.tile--hero .tile-hero-overlay {
-    width: 50%;
-  }
-
-  /* Article page */
-  .post-article {
-    padding: 0 2.5rem 5rem;
-  }
-
-  .post-title { font-size: 2.25rem; }
-
-  /* Tile title sizing for multi-column */
-  .tile.span-2 .tile-title,
-  .tile.span-3 .tile-title {
-    font-size: 1.5rem;
-  }
-}
-
-/* -----------------------------------------------------------------------------
-   16. Responsive — Desktop (1024px+)
-   ----------------------------------------------------------------------------- */
-@media (min-width: 1024px) {
-  /* Tile grid: 3 columns */
-  .tile-grid {
-    grid-template-columns: repeat(3, 1fr);
-    padding: 2.5rem 2rem;
-  }
-
-  .tile.span-2 { grid-column: span 2; }
-  .tile.span-3 { grid-column: span 3; }
-
-  /* 3-column grid tiles: 16:9 height at full tile-grid width (spec §1.3) */
-  .tile-grid .tile.span-3 { height: var(--tile-height-3col); }
-
-  /* Hero overlay: 3-column tiles get a 1/3-width box */
-  .tile.span-3.tile--hero .tile-hero-overlay {
-    width: 33.33%;
-  }
-
-  /* Larger headline sizes for multi-column tiles */
-  .tile.span-2 .tile-title { font-size: 1.625rem; }
-  .tile.span-3 .tile-title { font-size: 1.875rem; }
-
-  /* Article page: constrained and centered */
-  .post-article {
-    padding: 0 0 6rem;
-  }
-}
-
-/* -----------------------------------------------------------------------------
-   17. Focus Indicators
-   ----------------------------------------------------------------------------- */
-:focus-visible {
-  outline: 2px solid var(--color-link);
-  outline-offset: 3px;
-}
-
-/* Remove outline for mouse users (still shown for keyboard) */
-:focus:not(:focus-visible) { outline: none; }

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{% if heading %}{{ heading }} — {% endif %}{{ site.name }}{% endblock %}
+{% block share %}
+  <meta property="og:type" content="website">
+  {% if posts %}
+  <meta property="og:image" content="{{ share_image(posts[0].image) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+{% endblock %}
+{% macro story(p, cls, sizes, eager=False) %}
+    <article class="story {{ cls }}">
+      <a href="{{ p.url }}">
+        <div class="story__image">
+          {{ picture(p.image, "", sizes, eager, p.focus) }}
+          {% if p.type == "video" %}
+          <span class="story__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          {% endif %}
+        </div>
+        <div class="story__text">
+          <p class="overline">{{ "Video" if p.type == "video" else p.overline }}</p>
+          <h2>{{ p.title }}</h2>
+          {% if p.type == "article" %}
+          <p class="story__summary">{{ p.summary }}</p>
+          {% endif %}
+          <p class="story__date"><time datetime="{{ p.date }}">{{ p.date | nice_date }}</time></p>
+        </div>
+      </a>
+    </article>
+{% endmacro %}
+{% block main %}
+    <div class="home">
+    <h1 class="{{ 'home__heading' if heading else 'visually-hidden' }}">{{ heading or site.name }}</h1>
+    {% if posts %}
+{{ story(posts[0], "story--lead", "(min-width: 900px) 800px, 100vw", True) }}
+    {% if posts | length > 1 %}
+    <div class="stories">
+    {% for p in posts[1:] %}
+{{ story(p, "", "(min-width: 900px) 600px, 100vw") }}
+    {% endfor %}
+    </div>
+    {% endif %}
+    {% else %}
+    <p>Nothing here yet.</p>
+    {% endif %}
+    </div>
+{% endblock %}

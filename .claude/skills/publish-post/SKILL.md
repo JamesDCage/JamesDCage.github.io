@@ -1,0 +1,69 @@
+---
+name: publish-post
+description: Add, edit or remove a post on James's blog. Use when James gives a draft, a claude.ai artifact link, photos or a YouTube link and wants it on the blog, or asks to change an existing post.
+---
+
+# Publish a post
+
+1. **Get the draft.** It may be pasted text, a file, or an artifact link (read it with the
+   artifact tools). Treat an artifact as a draft: take its words, images and layout ideas, not
+   its CSS, scripts or page wrapper.
+2. **Keep James's words.** Do not rewrite. List typos or factual doubts and let James decide.
+   Suggest any missing title, overline or summary and say that you wrote it.
+3. **Add the images** to `posts/images/` as `<slug>-<name>.jpg`. Save embedded (data:) images as
+   real files. Look at each one before choosing its size. Check that photos carry no GPS data,
+   because the repo is public.
+4. **Write `_src/posts/<slug>.html`**, with a slug like `2026-05-11-short-title`. Never rename
+   the file of a published post: that breaks its link.
+5. **Build:** `python _src/build.py`. Fix every problem and tell James about every warning.
+6. **Look at it** in a browser at 1440px and 390px wide: the post, and the home page.
+7. **Show James** the screenshots and commit on a branch. The live site is `master`: publish
+   there only after James approves.
+
+When James corrects something that would apply to future posts, add it to "House style" below.
+
+## Article
+
+```html
++++
+title = "$17 Music Collection"
+overline = "From the archive"
+summary = "One or two sentences for the home page and link previews."
+date = 2010-11-21
+tags = ["Music"]
+image = "2010-11-21-cd-collection.jpg"
+image_alt = "What the picture shows, for people who can't see it"
+lead = "beside"
+# optional
+originally = "Originally published on ..."
+focus = "center top"   # the part of the photo to keep when it is cropped
++++
+<p>The text, as plain HTML.</p>
+{{ figure("photo.jpg", "description", "optional caption", "wide") }}
+```
+
+- `lead`: `wide` (large photo under the title), `beside` (modest, next to the title: album
+  covers, book jackets, portraits) or `none` (image appears only on the home page).
+- Figure sizes: `normal`, `wide`, `small-left`, `small-right`.
+  Wrap several in `<div class="gallery">` for a grid.
+- A tag only shows on the menu if `_src/site.toml` lists it. Menu tags: Reviews, Videos.
+
+## Video
+
+Settings only, no text. `video` is the 11-character YouTube ID.
+
+```html
++++
+type = "video"
+title = "The caption"
+date = 2025-04-13
+tags = ["Videos"]
+image = "2025-04-13-at-the-quarry.jpg"
+image_alt = "Aerial view of a quarry"
+video = "AlmsB8fdXVk"
++++
+```
+
+## House style
+
+- Album covers and book jackets are never full width.

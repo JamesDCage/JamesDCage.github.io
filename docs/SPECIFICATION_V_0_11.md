@@ -1,3 +1,5 @@
+> **Historical.** This describes the blog before December 2026. The current guide is `CLAUDE.md`.
+
 # Blog Site — Specification
 
 **Version:** 0.11 
@@ -37,7 +39,7 @@ The implementor shall define the URL patterns for all pages and document them in
 The implementor may modify this table as needed during implementation.
 
 ### 1.3 Home Page  
-The default landing page, showing all available articles as tiles. The tiles should be displayed in the order that they appear in `manifest.json`, with the first article in the JSON file as the first article on the site. This will be an "infinite scroll", with on-demand loading of new articles as the user scrolls to the bottom of the list. 
+The default landing page, showing all available articles as tiles. Tiles are displayed newest first, sorted by the `date` field in `manifest.json`. This will be an "infinite scroll", with on-demand loading of new articles as the user scrolls to the bottom of the list. 
 
 When displayed on a large monitor, the home page will consist of a 3-column grid. Every row except the last must sum to exactly 3 columns — no gaps. It is okay to have empty slots in the last row. The tile layout follows a fixed repeating row pattern, applied automatically from newest to oldest:
 
@@ -46,7 +48,7 @@ When displayed on a large monitor, the home page will consist of a 3-column grid
 - **Row 3:** one 1-column tile, one 2-column tile
 - **Row 4:** three 1-column tiles
 
-This pattern consumes 8 articles per cycle, then repeats. Articles follow the order that they appear in `manifest.json`.
+This pattern consumes 8 articles per cycle, then repeats. Articles are placed newest first, by `date`.
 
 Every post (article and video) must render correctly at any width (1, 2, or 3 columns). All tiles in a row are the same height. Rows that feature a 3-column post are tall enough to maintain a 16x9 aspect ratio for the row.  
 
@@ -677,3 +679,4 @@ Features handled by the separate local management application, not by this websi
 | 0.9 | 2026-04-14 | Added three-tier visual container model to 2.2. Updated 1.4: hero image fills full white content area width (~1800px). Updated 2.4: clarified page/content background relationship. Added featured tile behavior to 1.3. Increased tile grid width to ~1500px. Added featured tile styling to 2.6. Updated 2.7 and 2.8. Added rule: 1-column tiles always use text-on-top/image-below layout, no hero overlay (1.3.2.2). Added rule: tile row heights are fixed across all viewport widths (1.3, 2.8). |
 | 0.10 | 2026-04-29 | Minor housekeeping: updated date, clarified docs/ directory in structure. No spec changes. |
 | 0.11 | 2026-05-17 | Manifest-based ordering (1.3): tiles now display in manifest.json order, not reverse chronological. Grid layout updated: last row may have empty slots. Featured tile and 3-column rows now maintain 16:9 aspect ratio. Simplified featured tile description. Updated small-screen tile height rules. |
+| 0.11 (rev.) | 2026-12-30 | Home page returned to newest-first ordering by `date` (1.3); order within manifest.json no longer matters. |
