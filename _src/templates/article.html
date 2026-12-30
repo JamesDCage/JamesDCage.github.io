@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ site.name }}{% endblock %}
+{% block description %}{{ post.summary }}{% endblock %}
+{% block share %}
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="{{ share_image(post.image) }}">
+  <meta property="og:image:alt" content="{{ post.image_alt }}">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block main %}
+    <article class="post post--{{ post.lead }}">
+      <header class="post-header">
+        <div class="post-header__text">
+          <p class="overline">{{ post.overline }}</p>
+          <h1>{{ post.title }}</h1>
+          <p class="post-summary">{{ post.summary }}</p>
+          <p class="post-byline">By {{ site.author }} &middot; <time datetime="{{ post.date }}">{{ post.date | nice_date }}</time></p>
+          {% if post.originally %}
+          <p class="post-byline">{{ post.originally }}</p>
+          {% endif %}
+        </div>
+        {% if post.lead == "beside" %}
+        <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 600px) 280px, 60vw", True) }}</div>
+        {% endif %}
+      </header>
+      {% if post.lead == "wide" %}
+      <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 1160px) 1100px, 100vw", True, post.focus) }}</div>
+      {% endif %}
+      <div class="post-body">
+{{ post.body }}
+      </div>
+    </article>
+    <nav class="post-nav" aria-label="More posts">
+      {% if newer %}
+      <a href="{{ newer.url }}"><span>Newer</span>{{ newer.title }}</a>
+      {% endif %}
+      {% if older %}
+      <a class="post-nav__older" href="{{ older.url }}"><span>Older</span>{{ older.title }}</a>
+      {% endif %}
+    </nav>
+{% endblock %}

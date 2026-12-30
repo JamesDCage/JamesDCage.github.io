@@ -1,3 +1,5 @@
+> **Historical.** This describes the blog before December 2026. The current guide is `CLAUDE.md`.
+
 # Blog Site — Specification
 
 **Version:** 0.11 

@@ -1,0 +1,15 @@
+name = "James Cage"
+author = "James Cage"
+url = "https://jamesdcage.github.io"
+description = "Personal blog by James Cage — reviews, essays, and things worth sharing."
+footer_year = 2026
+
+# Menu. Each entry gets its own page (/reviews/, /videos/) listing posts with that tag.
+# On phones the menu stays on one line, so keep it to about four short labels.
+[[nav]]
+label = "Reviews"
+tag = "Reviews"
+
+[[nav]]
+label = "Videos"
+tag = "Videos"
