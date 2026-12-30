@@ -19,9 +19,9 @@ name starts with an underscore.
 ```
 _src/
   build.py          the build, including all checks
-  site.toml         site name, menu, footer year
+  site.toml         site name, menu, footer year, comment form link
   posts/<slug>.html one file per post: settings, then the text as HTML
-  templates/        header.html, footer.html, base.html, home.html, article.html, video.html, 404.html, feed.xml
+  templates/        header.html, footer.html, base.html, home.html, article.html, video.html, 404.html
 assets/css/main.css all styles
 posts/images/       original photos
 posts/images/sized/ generated copies, never edit

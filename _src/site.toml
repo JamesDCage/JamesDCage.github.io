@@ -3,6 +3,8 @@ author = "James Cage"
 url = "https://jamesdcage.github.io"
 description = "Personal blog by James Cage — reviews, essays, and things worth sharing."
 footer_year = 2026
+# Private comment form (Google Forms). The post's title is added to the end, which fills in "Which post is this about?"
+comment_form = "https://docs.google.com/forms/d/e/1FAIpQLSc1CFCnRFRx0iSzRosfYOuiqk48f1JhF4vCVr2QlKLY8jzL8A/viewform?usp=pp_url&entry.778614380="
 
 # Menu. Each entry gets its own page (/reviews/, /videos/) listing posts with that tag.
 # On phones the menu stays on one line, so keep it to about four short labels.

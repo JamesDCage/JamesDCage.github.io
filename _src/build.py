@@ -206,7 +206,6 @@ class Builder:
         self.page("404.html", "404.html", path="/404.html")
         self.page("video.html", "video.html",
                   captions={p["video"]: p["title"] for p in posts if p["type"] == "video"})
-        self.page("feed.xml", "feed.xml", posts=posts)
 
     def stale(self) -> list[Path]:
         """Files from earlier builds that nothing uses any more."""

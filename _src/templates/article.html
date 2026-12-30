@@ -29,6 +29,7 @@
       <div class="post-body">
 {{ post.body }}
       </div>
+      <p class="post-comment"><a href="{{ site.comment_form }}{{ post.title | urlencode }}">Send me a comment</a> It comes only to me and won&rsquo;t be published.</p>
     </article>
     <nav class="post-nav" aria-label="More posts">
       {% if newer %}

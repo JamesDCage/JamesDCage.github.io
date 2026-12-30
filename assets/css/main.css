@@ -158,6 +158,16 @@ a:hover { color: var(--accent-dark); }
 .post-body pre { padding: 1rem 1.25rem; overflow-x: auto; background: #F3F3F3; border-radius: 4px; }
 .post-body code { font: 0.875em ui-monospace, Menlo, Consolas, monospace; }
 
+.post-comment {
+  max-width: var(--column);
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font: 0.9375rem/1.5 var(--sans);
+  color: var(--muted);
+}
+.post-comment a { margin-right: 0.35em; font-weight: 600; }
+
 /* Drop cap */
 .post-body > p:first-of-type::first-letter {
   float: left;
