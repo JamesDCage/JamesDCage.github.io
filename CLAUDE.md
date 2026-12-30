@@ -38,7 +38,7 @@ python -m http.server 8000     # preview at http://localhost:8000
 - A change to every page, such as the footer, is one edit in `templates/`, then a build.
 - Always commit the built pages together with their sources.
 - Not generated, edit directly: `video.html` (full-screen player), `posts/upstairs.html`
-  and `posts/downstairs.html` (private photo maps that nothing links to; leave them alone).
+  and `posts/downstairs.html` (photo maps, public but not linked from the blog; leave them alone).
 
 ## Design rules
 
