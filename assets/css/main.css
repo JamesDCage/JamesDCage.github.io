@@ -184,7 +184,9 @@ a:hover { color: var(--accent-dark); }
 /* Figures: see figure() in _src/build.py */
 .post-body figure { margin-block: 2em; }
 .post-body figure img { width: 100%; border-radius: 4px; }
-.post-body figcaption { margin-top: 0.5rem; font: italic 0.875rem/1.4 var(--sans); color: var(--muted); }
+.post-body figcaption, .photo-note { font: italic 0.875rem/1.4 var(--sans); color: var(--muted); }
+.post-body figcaption { margin-top: 0.5rem; }
+.post-body .photo-note { margin-top: 2em; } /* a line about the lead photo, in the text */
 .fig-wide {
   width: min(var(--wide), 100vw - 2 * var(--gutter));
   position: relative;

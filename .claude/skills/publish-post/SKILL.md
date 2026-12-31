@@ -77,3 +77,4 @@ video = "AlmsB8fdXVk"
 ## House style
 
 - Album covers and book jackets are never full width.
+- A "Photo: ..." line about the lead photo goes in caption style: `<p class="photo-note">`.
