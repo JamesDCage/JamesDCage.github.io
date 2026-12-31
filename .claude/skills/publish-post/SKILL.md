@@ -8,14 +8,17 @@ description: Add, edit or remove a post on James's blog. Use when James gives a 
 1. **Get the draft.** It may be pasted text, a file, or an artifact link (read it with the
    artifact tools). Treat an artifact as a draft: take its words, images and layout ideas, not
    its CSS, scripts or page wrapper.
-2. **Keep James's words.** Do not rewrite. List typos or factual doubts and let James decide.
-   Suggest any missing title, overline or summary and say that you wrote it.
+2. **Use only James's words.** Follow "James writes every word" in `CLAUDE.md`. Copy his text
+   exactly. Point out possible typos, doubtful facts and anything missing (title, overline,
+   summary, caption, image description, tags), but never write or suggest the wording unless
+   he explicitly asks. Leave missing items out; do not draft them.
 3. **Add the images** to `posts/images/` as `<slug>-<name>.jpg`. Save embedded (data:) images as
    real files. Look at each one before choosing its size. Check that photos carry no GPS data,
    because the repo is public.
 4. **Write `_src/posts/<slug>.html`**, with a slug like `2026-05-11-short-title`. Never rename
    the file of a published post: that breaks its link.
 5. **Build:** `python _src/build.py`. Fix every problem and tell James about every warning.
+   "NEEDS JAMES" means text only he can supply: pass it on, never fill it in.
 6. **Look at it** in a browser at 1440px and 390px wide: the post, and the home page.
 7. **Show James** the screenshots and commit on a branch. The live site is `master`: publish
    there only after James approves.
@@ -23,6 +26,10 @@ description: Add, edit or remove a post on James's blog. Use when James gives a 
 When James corrects something that would apply to future posts, add it to "House style" below.
 
 ## Article
+
+The wording in these examples shows what each setting is for. Real wording comes from James.
+Without his text, leave out `overline`, `summary`, `image_alt` and captions, and use
+`tags = []`. A title is always needed, so ask him for it.
 
 ```html
 +++

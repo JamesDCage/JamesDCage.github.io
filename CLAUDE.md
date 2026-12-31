@@ -4,6 +4,20 @@ A personal blog with about 20 readers, hosted on GitHub Pages at
 https://jamesdcage.github.io. James writes; Claude lays out and publishes.
 To add or change a post, use the `publish-post` skill.
 
+## James writes every word
+
+James is very concerned about AI writing his posts. Every word a reader sees or hears is
+written by James: post text, titles, overlines, summaries, captions, image descriptions (alt
+text), tags, and site text in `site.toml` and `templates/`.
+
+- Never write, change, correct or suggest wording, however small, unless James explicitly
+  tells you to for that piece of text. One such request does not carry over to other text.
+- Do point out where a change or addition may be needed: say where it is and what the problem
+  is (a repeated word, a missing summary, a doubtful fact), without offering replacement words.
+- If something is missing, leave it empty and tell James. Never fill it with a draft or
+  placeholder. The build allows gaps and lists them as "NEEDS JAMES".
+- Copy his text exactly, including punctuation. Adding HTML tags is fine.
+
 ## Never touch `/img/`
 
 It holds images for James's aunt's website. Never change, rename, delete or add

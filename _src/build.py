@@ -35,8 +35,13 @@ FIGURE_SIZES = {
 }
 LEADS = ("wide", "beside", "none")
 REQUIRED = {
-    "article": ("title", "overline", "summary", "date", "tags", "image", "image_alt", "lead"),
-    "video": ("title", "date", "tags", "image", "image_alt", "video"),
+    "article": ("title", "date", "image", "lead"),
+    "video": ("title", "date", "image", "video"),
+}
+# Text only James may write. If it is missing, the build says so and leaves a gap.
+FROM_JAMES = {
+    "article": ("overline", "summary", "image_alt"),
+    "video": ("image_alt",),
 }
 OPTIONAL = ("type", "originally", "focus")
 PLACEHOLDER_VIDEOS = {"dQw4w9WgXcQ"}
@@ -109,12 +114,12 @@ class Builder:
             f'width="{w}" height="{h}" alt="{escape(alt)}" {load}{style}>'
         )
 
-    def figure(self, name, alt, caption="", size="normal"):
+    def figure(self, name, alt="", caption="", size="normal"):
         """For post bodies: {{ figure("photo.jpg", "description", "caption", "wide") }}"""
         if size not in FIGURE_SIZES:
             raise BuildError(f"figure size must be one of {', '.join(FIGURE_SIZES)}: got {size!r}")
         if not alt.strip():
-            raise BuildError(f"figure {name} needs a description (alt text)")
+            self.warnings.append(f"NEEDS JAMES figure {name}: no description (alt text)")
         cap = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
         img = self.picture(name, alt, FIGURE_SIZES[size])
         # Never enlarge a small image, such as a screenshot.
@@ -142,9 +147,13 @@ class Builder:
         missing = [k for k in REQUIRED[kind] if not post.get(k)]
         if missing:
             raise BuildError(f"missing {', '.join(missing)}")
-        unknown = set(post) - set(REQUIRED[kind]) - set(OPTIONAL)
+        unknown = set(post) - set(REQUIRED[kind]) - set(FROM_JAMES[kind]) - set(OPTIONAL) - {"tags"}
         if unknown:
             raise BuildError(f"unknown settings: {', '.join(sorted(unknown))}")
+        for key in FROM_JAMES[kind]:
+            if not post.setdefault(key, "").strip():
+                self.warnings.append(f"NEEDS JAMES {path.name}: no {key}")
+        post.setdefault("tags", [])
         if type(post["date"]) is not date:
             raise BuildError("date must look like 2026-05-11, without quotes")
         if not isinstance(post["tags"], list):

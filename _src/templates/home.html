@@ -17,9 +17,11 @@
           {% endif %}
         </div>
         <div class="story__text">
+          {% if p.type == "video" or p.overline %}
           <p class="overline">{{ "Video" if p.type == "video" else p.overline }}</p>
+          {% endif %}
           <h2>{{ p.title }}</h2>
-          {% if p.type == "article" %}
+          {% if p.type == "article" and p.summary %}
           <p class="story__summary">{{ p.summary }}</p>
           {% endif %}
           <p class="story__date"><time datetime="{{ p.date }}">{{ p.date | nice_date }}</time></p>
