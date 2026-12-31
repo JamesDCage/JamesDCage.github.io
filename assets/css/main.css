@@ -129,7 +129,12 @@ a:hover { color: var(--accent-dark); }
 .story h2 { margin: 0.35rem 0 0.5rem; font-size: 1.3rem; }
 .story__summary { font: 1rem/1.5 var(--sans); }
 .story__date { margin-top: 0.5rem; font: 0.875rem/1.4 var(--sans); color: var(--muted); }
-.story--lead h2 { font-size: 1.75rem; }
+.story--lead h2, .story--banner h2 { font-size: 1.75rem; }
+
+/* The banner: the newest post's photo, wider than the rest of the page */
+.story--banner { max-width: 1600px; margin: 0 auto; }
+.story--banner .story__image { border-radius: 0; }
+.story--banner .story__text { padding-inline: var(--gutter); }
 
 /* ── Posts ────────────────────────────────────────────────────────────── */
 .post { padding: 2rem var(--gutter) 0; }
@@ -211,6 +216,7 @@ a:hover { color: var(--accent-dark); }
   .site-nav__home { display: block; }
 
   .stories { grid-template-columns: repeat(2, 1fr); }
+  .story--banner .story__image { aspect-ratio: 2 / 1; }
 
   .post-header h1 { font-size: 2.5rem; }
   .post--beside .post-header { display: grid; grid-template-columns: 1fr 280px; gap: 2rem; align-items: center; }
@@ -247,6 +253,20 @@ a:hover { color: var(--accent-dark); }
   .story--lead .story__image { aspect-ratio: 16 / 9; max-height: 65vh; width: 100%; }
   .story--lead h2 { font-size: 2.25rem; }
   .story--lead .story__text { padding-top: 0; }
+
+  /* The text sits on the photo in a white card, in line with the page below */
+  .story--banner a { position: relative; }
+  .story--banner .story__image { aspect-ratio: 20 / 9; max-height: 75vh; width: 100%; }
+  .story--banner .story__text {
+    position: absolute;
+    bottom: 2.5rem;
+    left: max(var(--gutter), (100% - var(--page)) / 2);
+    width: 380px;
+    padding: 1.5rem;
+    background: var(--bg);
+    border-radius: 4px;
+  }
+  .story--banner h2 { font-size: 2.25rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

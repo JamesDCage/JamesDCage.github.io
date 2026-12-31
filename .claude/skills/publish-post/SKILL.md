@@ -44,6 +44,9 @@ focus = "center top"   # the part of the photo to keep when it is cropped
 
 - `lead`: `wide` (large photo under the title), `beside` (modest, next to the title: album
   covers, book jackets, portraits) or `none` (image appears only on the home page).
+- The newest post's `wide` photo is also the home page banner. Crop it to about 20:9, at
+  least 1600px wide (2000px is better), with nothing important at the lower left, where
+  the title card sits. Phones show only the middle of it.
 - Figure sizes: `normal`, `wide`, `small-left`, `small-right`.
   Wrap several in `<div class="gallery">` for a grid.
 - A tag only shows on the menu if `_src/site.toml` lists it. Menu tags: Reviews, Videos.
