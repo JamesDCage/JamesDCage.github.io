@@ -17,9 +17,11 @@
           {% endif %}
         </div>
         <div class="story__text">
+          {% if p.type == "video" or p.overline %}
           <p class="overline">{{ "Video" if p.type == "video" else p.overline }}</p>
+          {% endif %}
           <h2>{{ p.title }}</h2>
-          {% if p.type == "article" %}
+          {% if p.type == "article" and p.summary %}
           <p class="story__summary">{{ p.summary }}</p>
           {% endif %}
           <p class="story__date"><time datetime="{{ p.date }}">{{ p.date | nice_date }}</time></p>
@@ -28,10 +30,20 @@
     </article>
 {% endmacro %}
 {% block main %}
+    {# The home page opens with a banner when the newest post has a large photo. #}
+    {% set banner = not heading and posts and posts[0].type == "article" and posts[0].lead == "wide" %}
+    {% if banner %}
+    <h1 class="visually-hidden">{{ site.name }}</h1>
+{{ story(posts[0], "story--banner", "(min-width: 1600px) 1600px, (min-width: 600px) 100vw, 150vw", True) }}
+    {% endif %}
     <div class="home">
+    {% if not banner %}
     <h1 class="{{ 'home__heading' if heading else 'visually-hidden' }}">{{ heading or site.name }}</h1>
+    {% endif %}
     {% if posts %}
+    {% if not banner %}
 {{ story(posts[0], "story--lead", "(min-width: 900px) 800px, 100vw", True) }}
+    {% endif %}
     {% if posts | length > 1 %}
     <div class="stories">
     {% for p in posts[1:] %}

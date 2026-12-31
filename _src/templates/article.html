@@ -1,19 +1,25 @@
 {% extends "base.html" %}
 {% block title %}{{ post.title }} — {{ site.name }}{% endblock %}
-{% block description %}{{ post.summary }}{% endblock %}
+{% block description %}{{ post.summary or site.description }}{% endblock %}
 {% block share %}
   <meta property="og:type" content="article">
   <meta property="og:image" content="{{ share_image(post.image) }}">
+  {% if post.image_alt %}
   <meta property="og:image:alt" content="{{ post.image_alt }}">
+  {% endif %}
   <meta name="twitter:card" content="summary_large_image">
 {% endblock %}
 {% block main %}
     <article class="post post--{{ post.lead }}">
       <header class="post-header">
         <div class="post-header__text">
+          {% if post.overline %}
           <p class="overline">{{ post.overline }}</p>
+          {% endif %}
           <h1>{{ post.title }}</h1>
+          {% if post.summary %}
           <p class="post-summary">{{ post.summary }}</p>
+          {% endif %}
           <p class="post-byline">By {{ site.author }} &middot; <time datetime="{{ post.date }}">{{ post.date | nice_date }}</time></p>
           {% if post.originally %}
           <p class="post-byline">{{ post.originally }}</p>

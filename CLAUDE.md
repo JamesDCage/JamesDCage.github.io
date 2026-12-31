@@ -4,6 +4,20 @@ A personal blog with about 20 readers, hosted on GitHub Pages at
 https://jamesdcage.github.io. James writes; Claude lays out and publishes.
 To add or change a post, use the `publish-post` skill.
 
+## James writes every word
+
+James is very concerned about AI writing his posts. Every word a reader sees or hears is
+written by James: post text, titles, overlines, summaries, captions, image descriptions (alt
+text), tags, and site text in `site.toml` and `templates/`.
+
+- Never write, change, correct or suggest wording, however small, unless James explicitly
+  tells you to for that piece of text. One such request does not carry over to other text.
+- Do point out where a change or addition may be needed: say where it is and what the problem
+  is (a repeated word, a missing summary, a doubtful fact), without offering replacement words.
+- If something is missing, leave it empty and tell James. Never fill it with a draft or
+  placeholder. The build allows gaps and lists them as "NEEDS JAMES".
+- Copy his text exactly, including punctuation. Adding HTML tags is fine.
+
 ## Never touch `/img/`
 
 It holds images for James's aunt's website. Never change, rename, delete or add
@@ -45,7 +59,9 @@ python -m http.server 8000     # preview at http://localhost:8000
 ## Design rules
 
 - Posts are newest first, by `date`. The layout adapts to any number of posts.
-- The title comes before the lead photo, so it is visible without scrolling.
+- The home page opens with a banner, wider than the rest of the page, when the newest post
+  has `lead = "wide"`. Otherwise the newest post gets a smaller photo beside its title.
+- On a post, the title comes before the lead photo, so it is visible without scrolling.
 - Choose image sizes by looking at the picture. Never enlarge a small one.
 - One stylesheet. Reuse its classes; add a new one only when a post really needs it.
 - No JavaScript unless a feature needs it. Text is left-aligned.
