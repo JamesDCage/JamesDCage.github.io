@@ -69,8 +69,12 @@ python -m http.server 8000     # preview at http://localhost:8000
 
 - Keep it low-maintenance: James does not want a site that breaks often. Prefer a rule the
   build can apply or check over a choice to make for every post.
-- GatesNotes (gatesnotes.com) is the model for hero images: tall, edge to edge, and cropped
-  differently for phone, tablet and desktop. The breakpoints are 600px and 900px.
+- GatesNotes (gatesnotes.com) is the general model and design inspiration for the blog. When a
+  design question has no rule here, consider how GatesNotes handles it, then do the simplest
+  version that suits a one-person blog. The site refuses automated visits, so ask James for
+  a screenshot.
+- Hero images follow GatesNotes: tall, edge to edge, and cropped differently for phone,
+  tablet and desktop. The breakpoints are 600px and 900px.
 - No RSS feed and no public comments. Each post links to a private comment form.
 - Posts are newest first, by `date`. The layout adapts to any number of posts.
 - The home page opens with a banner, wider than the rest of the page, when the newest post
