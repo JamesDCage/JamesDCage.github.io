@@ -20,8 +20,9 @@ description: Add, edit or remove a post on James's blog. Use when James gives a 
 5. **Build:** `python _src/build.py`. Fix every problem and tell James about every warning.
    "NEEDS JAMES" means text only he can supply: pass it on, never fill it in.
 6. **Look at it** in a browser at 1440px and 390px wide: the post, and the home page.
-7. **Show James** the screenshots and commit on a branch. The live site is `master`: publish
-   there only after James approves.
+7. **Show James** the result: at http://localhost:8000 when working in his local copy,
+   otherwise as screenshots from a branch. The live site is `master`: publish there only
+   after James approves.
 
 When James corrects something that would apply to future posts, add it to "House style" below.
 

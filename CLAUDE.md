@@ -18,6 +18,15 @@ text), tags, and site text in `site.toml` and `templates/`.
   placeholder. The build allows gaps and lists them as "NEEDS JAMES".
 - Copy his text exactly, including punctuation. Adding HTML tags is fine.
 
+## Working with James
+
+- Work in James's local copy. He previews at http://localhost:8000 and asks for changes until
+  it is the way he likes it. Only then merge to `master` and push, because every push to
+  `master` goes live. He uses GitHub Desktop, so give him steps for that, not Git commands.
+- Before editing, pull `master`, so that work done elsewhere is not overwritten.
+- James wants to learn the standard vocabulary of design, web and Git. When he uses a
+  nonstandard term, give the usual one briefly. Do not correct terms that are already fine.
+
 ## Never touch `/img/`
 
 It holds images for James's aunt's website. Never change, rename, delete or add
@@ -58,6 +67,11 @@ python -m http.server 8000     # preview at http://localhost:8000
 
 ## Design rules
 
+- Keep it low-maintenance: James does not want a site that breaks often. Prefer a rule the
+  build can apply or check over a choice to make for every post.
+- GatesNotes (gatesnotes.com) is the model for hero images: tall, edge to edge, and cropped
+  differently for phone, tablet and desktop. The breakpoints are 600px and 900px.
+- No RSS feed and no public comments. Each post links to a private comment form.
 - Posts are newest first, by `date`. The layout adapts to any number of posts.
 - The home page opens with a banner, wider than the rest of the page, when the newest post
   has `lead = "wide"`. Its title stays in a card on the photo at every width. Otherwise the newest post gets a smaller photo beside its title.
