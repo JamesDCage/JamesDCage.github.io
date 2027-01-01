@@ -51,6 +51,9 @@ focus = "center top"   # the part of the photo to keep when it is cropped
 
 - `lead`: `wide` (banner photo above the title), `beside` (modest, next to the title: album
   covers, book jackets, portraits) or `none` (image appears only on the home page).
+- On phones, a `beside` image becomes a banner when it is square and at least 1000px wide.
+  The build decides. Only if James asks, override it with `phone = "small"` or
+  `phone = "banner"`.
 - A `wide` photo is a banner in its post, and on the home page while the post is the newest.
   Use one at least 1600px wide (2000px is better). Keep the whole photo; do not crop
   it first. The browser crops it to fit: 2:1 on desktop, 16:10 on tablets, and on phones
@@ -80,5 +83,6 @@ video = "AlmsB8fdXVk"
 
 ## House style
 
-- Album covers and book jackets are never full width.
+- Album covers and book jackets are never full width on tablets or desktop. On phones, a
+  square cover may be.
 - A "Photo: ..." line about the lead photo goes in caption style: `<p class="photo-note">`.
