@@ -49,11 +49,15 @@ focus = "center top"   # the part of the photo to keep when it is cropped
 {{ figure("photo.jpg", "description", "optional caption", "wide") }}
 ```
 
-- `lead`: `wide` (large photo under the title), `beside` (modest, next to the title: album
+- `lead`: `wide` (banner photo above the title), `beside` (modest, next to the title: album
   covers, book jackets, portraits) or `none` (image appears only on the home page).
-- The newest post's `wide` photo is also the home page banner. Crop it to about 20:9, at
-  least 1600px wide (2000px is better), with nothing important at the lower left, where
-  the title card sits. Phones show only the middle of it.
+- A `wide` photo is a banner in its post, and on the home page while the post is the newest.
+  Use one at least 1600px wide (2000px is better). Keep the whole photo; do not crop
+  it first. The browser crops it to fit: 2:1 on desktop, 16:10 on tablets, and on phones
+  square in the post and 4:5 on the home page.
+- `focus` picks the part to keep: `left`, `right`, or across and down, like `"70% 40%"`.
+  Look at the photo and set it for every banner. On the home page the title card covers the
+  lower left, or the bottom on phones, so nothing important should be there.
 - Figure sizes: `normal`, `wide`, `small-left`, `small-right`.
   Wrap several in `<div class="gallery">` for a grid.
 - A tag only shows on the menu if `_src/site.toml` lists it. Menu tags: Reviews, Videos.

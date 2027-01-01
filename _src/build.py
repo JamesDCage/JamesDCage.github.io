@@ -63,7 +63,7 @@ class Builder:
         )
         self.env.globals.update(
             site=self.site, nav=self.nav(), picture=self.picture, figure=self.figure,
-            share_image=self.share_image, marker=Markup(MARKER),
+            share_image=self.share_image, banner_sizes=self.banner_sizes, marker=Markup(MARKER),
         )
         self.env.filters["nice_date"] = lambda d: f"{d:%B} {d.day}, {d.year}"
 
@@ -113,6 +113,14 @@ class Builder:
             f'<img src="{url}" srcset="{srcset}" sizes="{escape(sizes)}" '
             f'width="{w}" height="{h}" alt="{escape(alt)}" {load}{style}>'
         )
+
+    def banner_sizes(self, name, phone):
+        """How wide a banner photo is drawn. Narrow screens crop its sides, so the
+        whole photo is wider than the screen. `phone` is the crop's width / height."""
+        _, w, h = self.sized(name, WIDTHS[-1])
+        def vw(crop):
+            return f"{max(100, round(100 * w / h / crop))}vw"
+        return f"(min-width: 1600px) 1600px, (min-width: 900px) 100vw, (min-width: 600px) {vw(16 / 10)}, {vw(phone)}"
 
     def figure(self, name, alt="", caption="", size="normal"):
         """For post bodies: {{ figure("photo.jpg", "description", "caption", "wide") }}"""
@@ -175,6 +183,12 @@ class Builder:
         else:
             if post["lead"] not in LEADS:
                 raise BuildError(f"lead must be one of {', '.join(LEADS)}")
+            if post["lead"] == "wide":
+                _, w, h = self.sized(post["image"], WIDTHS[-1])
+                if w < 1600 or w < 1.2 * h:
+                    self.warnings.append(
+                        f"{path.name}: {post['image']} is small or narrow for a banner; "
+                        'check how it looks, or use lead = "beside"')
             if not m.group(2).strip():
                 raise BuildError("the post has no text")
             post["url"] = f"/posts/{path.stem}.html"

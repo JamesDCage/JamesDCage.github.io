@@ -11,6 +11,9 @@
 {% endblock %}
 {% block main %}
     <article class="post post--{{ post.lead }}">
+      {% if post.lead == "wide" %}
+      <div class="post-lead">{{ picture(post.image, post.image_alt, banner_sizes(post.image, 1), True, post.focus) }}</div>
+      {% endif %}
       <header class="post-header">
         <div class="post-header__text">
           {% if post.overline %}
@@ -29,9 +32,6 @@
         <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 600px) 280px, 60vw", True) }}</div>
         {% endif %}
       </header>
-      {% if post.lead == "wide" %}
-      <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 1160px) 1100px, 100vw", True, post.focus) }}</div>
-      {% endif %}
       <div class="post-body">
 {{ post.body }}
       </div>

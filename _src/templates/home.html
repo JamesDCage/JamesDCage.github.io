@@ -34,7 +34,7 @@
     {% set banner = not heading and posts and posts[0].type == "article" and posts[0].lead == "wide" %}
     {% if banner %}
     <h1 class="visually-hidden">{{ site.name }}</h1>
-{{ story(posts[0], "story--banner", "(min-width: 1600px) 1600px, (min-width: 600px) 100vw, 150vw", True) }}
+{{ story(posts[0], "story--banner", banner_sizes(posts[0].image, 4 / 5), True) }}
     {% endif %}
     <div class="home">
     {% if not banner %}
