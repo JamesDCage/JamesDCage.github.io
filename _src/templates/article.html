@@ -30,7 +30,7 @@
         {% endif %}
       </header>
       {% if post.lead == "wide" %}
-      <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 1160px) 1100px, 100vw", True, post.focus) }}</div>
+      <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 1600px) 1600px, (min-width: 600px) 112vw, 168vw", True, post.focus) }}</div>
       {% endif %}
       <div class="post-body">
 {{ post.body }}

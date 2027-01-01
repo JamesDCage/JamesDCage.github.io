@@ -14,6 +14,7 @@
   --accent-dark: #0D47A1;
 
   --page: 1200px;    /* header, home page */
+  --banner: 1600px;  /* banner photos */
   --wide: 1100px;    /* wide photos in posts */
   --column: 700px;   /* text */
   --gutter: 1.25rem;
@@ -132,9 +133,21 @@ a:hover { color: var(--accent-dark); }
 .story--lead h2, .story--banner h2 { font-size: 1.75rem; }
 
 /* The banner: the newest post's photo, wider than the rest of the page */
-.story--banner { max-width: 1600px; margin: 0 auto; }
-.story--banner .story__image { border-radius: 0; }
-.story--banner .story__text { padding-inline: var(--gutter); }
+/* The title sits on the photo in a white card at every width. Photo and card share
+   one grid cell, so a long title makes the photo taller instead of spilling out. */
+.story--banner { max-width: var(--banner); margin: 0 auto; }
+.story--banner a { display: grid; }
+.story--banner a > * { grid-area: 1 / 1; }
+.story--banner .story__image { place-self: stretch; aspect-ratio: 4 / 5; border-radius: 0; }
+.story--banner .story__image img { position: absolute; inset: 0; }
+.story--banner .story__text {
+  position: relative;
+  align-self: end;
+  margin: 4rem var(--gutter) var(--gutter);
+  padding: 1.25rem;
+  background: var(--bg);
+  border-radius: 4px;
+}
 
 /* ── Posts ────────────────────────────────────────────────────────────── */
 .post { padding: 2rem var(--gutter) 0; }
@@ -144,9 +157,13 @@ a:hover { color: var(--accent-dark); }
 .post-byline { font: 0.875rem/1.5 var(--sans); color: var(--muted); }
 .post-lead img { border-radius: 4px; }
 
-/* lead = "wide": a photo under the title, never taller than most of the screen */
-.post--wide .post-lead { max-width: var(--wide); margin: 1.75rem auto 0; }
-.post--wide .post-lead img { width: 100%; max-height: 65vh; object-fit: cover; }
+/* lead = "wide": a banner under the title, from edge to edge, never taller than
+   most of the screen. Narrow screens get a taller crop around the post's focus. */
+.post--wide .post-lead {
+  max-width: var(--banner);
+  margin: 1.75rem max(-1 * var(--gutter), (100% - var(--banner)) / 2) 0;
+}
+.post--wide .post-lead img { width: 100%; aspect-ratio: 4 / 3; max-height: 65vh; object-fit: cover; border-radius: 0; }
 
 /* lead = "beside": a modest image next to the title (album covers, book jackets) */
 .post--beside .post-lead { width: 60%; max-width: 280px; margin-top: 1.5rem; }
@@ -218,7 +235,8 @@ a:hover { color: var(--accent-dark); }
   .site-nav__home { display: block; }
 
   .stories { grid-template-columns: repeat(2, 1fr); }
-  .story--banner .story__image { aspect-ratio: 2 / 1; }
+  .story--banner .story__image, .post--wide .post-lead img { aspect-ratio: 2 / 1; }
+  .story--banner .story__text { width: 380px; padding: 1.5rem; }
 
   .post-header h1 { font-size: 2.5rem; }
   .post--beside .post-header { display: grid; grid-template-columns: 1fr 280px; gap: 2rem; align-items: center; }
@@ -256,17 +274,13 @@ a:hover { color: var(--accent-dark); }
   .story--lead h2 { font-size: 2.25rem; }
   .story--lead .story__text { padding-top: 0; }
 
-  /* The text sits on the photo in a white card, in line with the page below */
-  .story--banner a { position: relative; }
-  .story--banner .story__image { aspect-ratio: 20 / 9; max-height: 75vh; width: 100%; }
+  /* The card lines up with the page below */
+  .post--wide .post-lead img { aspect-ratio: 20 / 9; }
+  /* 20:9, up to 75% of the screen's height; a minimum, so a long title still fits */
+  .story--banner .story__image { aspect-ratio: auto; min-height: min(45vw, 75vh, var(--banner) * 9 / 20); }
   .story--banner .story__text {
-    position: absolute;
-    bottom: 2.5rem;
-    left: max(var(--gutter), (100% - var(--page)) / 2);
-    width: 380px;
-    padding: 1.5rem;
-    background: var(--bg);
-    border-radius: 4px;
+    margin-bottom: 2.5rem;
+    margin-left: max(var(--gutter), (100% - var(--page)) / 2);
   }
   .story--banner h2 { font-size: 2.25rem; }
 }

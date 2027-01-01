@@ -175,6 +175,12 @@ class Builder:
         else:
             if post["lead"] not in LEADS:
                 raise BuildError(f"lead must be one of {', '.join(LEADS)}")
+            if post["lead"] == "wide":
+                _, w, h = self.sized(post["image"], WIDTHS[-1])
+                if w < 1600 or w < 1.5 * h:
+                    self.warnings.append(
+                        f"{path.name}: {post['image']} is small or narrow for a banner; "
+                        'check how it looks, or use lead = "beside"')
             if not m.group(2).strip():
                 raise BuildError("the post has no text")
             post["url"] = f"/posts/{path.stem}.html"
