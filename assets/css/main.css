@@ -253,6 +253,14 @@ a:hover { color: var(--accent-dark); }
   .post-nav__older { text-align: right; }
 }
 
+/* Phones only: a large square "beside" image becomes a banner above the title */
+@media (max-width: 599px) {
+  .post--phone-banner { padding-top: 0; }
+  .post--phone-banner .post-header { display: flex; flex-direction: column; }
+  .post--phone-banner .post-lead { order: -1; width: auto; max-width: none; margin: 0 calc(-1 * var(--gutter)) 2rem; }
+  .post--phone-banner .post-lead img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
+}
+
 /* Two columns: an odd story out goes first, across the full width */
 @media (min-width: 600px) and (max-width: 899px) {
   .stories > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }

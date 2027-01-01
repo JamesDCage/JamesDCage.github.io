@@ -43,7 +43,8 @@ FROM_JAMES = {
     "article": ("overline", "summary", "image_alt"),
     "video": ("image_alt",),
 }
-OPTIONAL = ("type", "originally", "focus")
+OPTIONAL = ("type", "originally", "focus", "phone")
+PHONE = ("auto", "banner", "small")  # how a "beside" image is shown on phones
 PLACEHOLDER_VIDEOS = {"dQw4w9WgXcQ"}
 
 
@@ -122,6 +123,14 @@ class Builder:
             return f"{max(100, round(100 * w / h / crop))}vw"
         return f"(min-width: 1600px) 1600px, (min-width: 900px) 100vw, (min-width: 600px) {vw(16 / 10)}, {vw(phone)}"
 
+    def phone_banner(self, post):
+        """Should a "beside" image be a banner on phones? Yes if it is square, like
+        the phone banner, and large enough to stay sharp."""
+        if post["phone"] != "auto":
+            return post["phone"] == "banner"
+        _, w, h = self.sized(post["image"], WIDTHS[-1])
+        return w >= 1000 and 0.9 <= w / h <= 1.1
+
     def figure(self, name, alt="", caption="", size="normal"):
         """For post bodies: {{ figure("photo.jpg", "description", "caption", "wide") }}"""
         if size not in FIGURE_SIZES:
@@ -171,6 +180,7 @@ class Builder:
 
         post.setdefault("originally", "")
         post.setdefault("focus", "center")
+        post.setdefault("phone", "auto")
         post["slug"] = path.stem
         if kind == "video":
             if not re.fullmatch(r"[\w-]{11}", post["video"]):
@@ -183,6 +193,11 @@ class Builder:
         else:
             if post["lead"] not in LEADS:
                 raise BuildError(f"lead must be one of {', '.join(LEADS)}")
+            if post["phone"] not in PHONE:
+                raise BuildError(f"phone must be one of {', '.join(PHONE)}")
+            if post["phone"] != "auto" and post["lead"] != "beside":
+                raise BuildError('phone only works with lead = "beside"')
+            post["phone_banner"] = post["lead"] == "beside" and self.phone_banner(post)
             if post["lead"] == "wide":
                 _, w, h = self.sized(post["image"], WIDTHS[-1])
                 if w < 1600 or w < 1.2 * h:

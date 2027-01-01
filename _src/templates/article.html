@@ -10,7 +10,7 @@
   <meta name="twitter:card" content="summary_large_image">
 {% endblock %}
 {% block main %}
-    <article class="post post--{{ post.lead }}">
+    <article class="post post--{{ post.lead }}{{ " post--phone-banner" if post.phone_banner }}">
       {% if post.lead == "wide" %}
       <div class="post-lead">{{ picture(post.image, post.image_alt, banner_sizes(post.image, 1), True, post.focus) }}</div>
       {% endif %}
@@ -29,7 +29,7 @@
           {% endif %}
         </div>
         {% if post.lead == "beside" %}
-        <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 600px) 280px, 60vw", True) }}</div>
+        <div class="post-lead">{{ picture(post.image, post.image_alt, "(min-width: 600px) 280px, " ~ ("100vw" if post.phone_banner else "60vw"), True, post.focus) }}</div>
         {% endif %}
       </header>
       <div class="post-body">
