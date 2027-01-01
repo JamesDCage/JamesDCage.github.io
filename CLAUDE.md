@@ -61,7 +61,8 @@ python -m http.server 8000     # preview at http://localhost:8000
 - Posts are newest first, by `date`. The layout adapts to any number of posts.
 - The home page opens with a banner, wider than the rest of the page, when the newest post
   has `lead = "wide"`. Its title stays in a card on the photo at every width. Otherwise the newest post gets a smaller photo beside its title.
-- On a post, the title comes before the lead photo, so it is visible without scrolling.
+- On a post, a banner photo (`lead = "wide"`) comes first, with the title under it. It leaves
+  room for the title to show without scrolling. Any other image goes beside the title.
 - Choose image sizes by looking at the picture. Never enlarge a small one.
 - One stylesheet. Reuse its classes; add a new one only when a post really needs it.
 - No JavaScript unless a feature needs it. Text is left-aligned.

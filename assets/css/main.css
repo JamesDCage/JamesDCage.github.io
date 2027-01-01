@@ -157,13 +157,16 @@ a:hover { color: var(--accent-dark); }
 .post-byline { font: 0.875rem/1.5 var(--sans); color: var(--muted); }
 .post-lead img { border-radius: 4px; }
 
-/* lead = "wide": a banner under the title, from edge to edge, never taller than
-   most of the screen. Narrow screens get a taller crop around the post's focus. */
+/* lead = "wide": a tall banner above the title, from edge to edge. Square on phones,
+   16:10 on tablets, 2:1 on desktop, cropped around the post's focus. It stops at 75%
+   of the screen's height so the title below still shows. */
+.post--wide { padding-top: 0; }
+.post--wide .post-header { margin-top: 2rem; }
 .post--wide .post-lead {
   max-width: var(--banner);
-  margin: 1.75rem max(-1 * var(--gutter), (100% - var(--banner)) / 2) 0;
+  margin: 0 max(-1 * var(--gutter), (100% - var(--banner)) / 2) 0;
 }
-.post--wide .post-lead img { width: 100%; aspect-ratio: 4 / 3; max-height: 65vh; object-fit: cover; border-radius: 0; }
+.post--wide .post-lead img { width: 100%; aspect-ratio: 1; max-height: 75vh; object-fit: cover; border-radius: 0; }
 
 /* lead = "beside": a modest image next to the title (album covers, book jackets) */
 .post--beside .post-lead { width: 60%; max-width: 280px; margin-top: 1.5rem; }
@@ -235,7 +238,9 @@ a:hover { color: var(--accent-dark); }
   .site-nav__home { display: block; }
 
   .stories { grid-template-columns: repeat(2, 1fr); }
-  .story--banner .story__image, .post--wide .post-lead img { aspect-ratio: 2 / 1; }
+  .post--wide .post-lead img { aspect-ratio: 16 / 10; }
+  /* Up to 75% of the screen's height; a minimum, so a long title still fits */
+  .story--banner .story__image { aspect-ratio: auto; min-height: min(62.5vw, 75vh); }
   .story--banner .story__text { width: 380px; padding: 1.5rem; }
 
   .post-header h1 { font-size: 2.5rem; }
@@ -275,9 +280,8 @@ a:hover { color: var(--accent-dark); }
   .story--lead .story__text { padding-top: 0; }
 
   /* The card lines up with the page below */
-  .post--wide .post-lead img { aspect-ratio: 20 / 9; }
-  /* 20:9, up to 75% of the screen's height; a minimum, so a long title still fits */
-  .story--banner .story__image { aspect-ratio: auto; min-height: min(45vw, 75vh, var(--banner) * 9 / 20); }
+  .post--wide .post-lead img { aspect-ratio: 2 / 1; }
+  .story--banner .story__image { min-height: min(50vw, 75vh, var(--banner) / 2); }
   .story--banner .story__text {
     margin-bottom: 2.5rem;
     margin-left: max(var(--gutter), (100% - var(--page)) / 2);
